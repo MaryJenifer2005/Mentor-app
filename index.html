@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>repair room</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>THE REPAIR ROOM | Your Happy Space</title>
+
+  <!-- Connect CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">🌈 THE REPAIR ROOM</div>
+    <div class="tagline">Pause • Refresh • Restart</div>
+  </header>
+
+  <!-- WELCOME SCREEN -->
+  <section id="welcome" class="screen active">
+    <div class="hero">
+      <div class="floating-icons">🌸 ✨ ☁️ 🦋</div>
+
+      <p class="eyebrow">YOUR PERSONAL HAPPY SPACE</p>
+
+      <h1>
+        Welcome to<br>
+        <span>Your Repair Room!</span>
+      </h1>
+
+      <p class="description">
+        Sometimes all we need is a little pause.
+        Let's find something enjoyable to refresh your mind.
+      </p>
+
+      <button class="primary-btn" onclick="showScreen('mood')">
+        Enter Your Happy Space ✨
+      </button>
+
+      <div class="hero-note">
+        💜 No pressure. Take your time.
+      </div>
+    </div>
+  </section>
+
+  <!-- MOOD SCREEN -->
+  <section id="mood" class="screen">
+    <div class="section-heading">
+      <span class="big-emoji">💭</span>
+
+      <p class="eyebrow">LET'S CHECK IN</p>
+
+      <h2>How are you feeling today?</h2>
+
+      <p>Write a few words about how you feel.</p>
+    </div>
+
+    <textarea
+      id="moodInput"
+      placeholder="Example: I feel bored, tired or worried today..."
+    ></textarea>
+
+    <button class="primary-btn" onclick="analyzeMood()">
+      Understand My Mood ✨
+    </button>
+
+    <div id="moodResult" class="result"></div>
+  </section>
+
+  <!-- ACTIVITY SELECTION -->
+  <section id="activities" class="screen">
+    <div class="section-heading">
+      <span class="big-emoji">🎨</span>
+
+      <p class="eyebrow">YOUR LITTLE ESCAPE</p>
+
+      <h2>Choose Your Happy Activity</h2>
+
+      <p>Pick anything that sounds enjoyable!</p>
+    </div>
+
+    <div class="activity-grid">
+
+      <button class="activity-card" onclick="openActivity('game')">
+        <span>🎮</span>
+        <strong>Mini Games</strong>
+        <small>Play and explore</small>
+      </button>
+
+      <button class="activity-card" onclick="openActivity('drawing')">
+        <span>🎨</span>
+        <strong>Drawing Room</strong>
+        <small>Create something</small>
+      </button>
+
+      <button class="activity-card" onclick="openActivity('cute')">
+        <span>🐻</span>
+        <strong>Cute Videos</strong>
+        <small>Adorable moments</small>
+      </button>
+
+      <button class="activity-card" onclick="openActivity('nature')">
+        <span>🌳</span>
+        <strong>Nature Escape</strong>
+        <small>Explore nature</small>
+      </button>
+
+      <button class="activity-card" onclick="openActivity('food')">
+        <span>🍓</span>
+        <strong>Food Corner</strong>
+        <small>Delicious creations</small>
+      </button>
+
+      <button class="activity-card" onclick="openActivity('funny')">
+        <span>😂</span>
+        <strong>Funny Moments</strong>
+        <small>Enjoy a laugh</small>
+      </button>
+
+    </div>
+
+    <button class="secondary-btn" onclick="openActivity('surprise')">
+      🎁 Surprise Me!
+    </button>
+  </section>
+
+  <!-- ACTIVITY SCREEN -->
+  <section id="activity" class="screen">
+
+    <button class="back-btn" onclick="showScreen('activities')">
+      ← Activities
+    </button>
+
+    <div class="section-heading">
+      <span class="big-emoji" id="activityEmoji">🌸</span>
+
+      <h2 id="activityTitle">Your Activity</h2>
+
+      <p id="activityDescription">
+        Enjoy your little break!
+      </p>
+    </div>
+
+    <div id="activityContent" class="activity-content"></div>
+
+    <button class="primary-btn" onclick="finishActivity()">
+      I'm Finished! 💜
+    </button>
+
+  </section>
+
+  <!-- MOOD RECHECK -->
+  <section id="checkin" class="screen">
+    <div class="section-heading">
+      <span class="big-emoji">🌈</span>
+
+      <p class="eyebrow">A LITTLE CHECK-IN</p>
+
+      <h2>How are you feeling now?</h2>
+
+      <p>Your feelings matter. Choose what feels right.</p>
+    </div>
+
+    <div class="mood-options">
+
+      <button onclick="completeJourney('better')">
+        😊 Feeling better
+      </button>
+
+      <button onclick="completeJourney('same')">
+        😐 About the same
+      </button>
+
+      <button onclick="completeJourney('low')">
+        💜 Still feeling low
+      </button>
+
+    </div>
+  </section>
+
+  <!-- HAPPY ENDING -->
+  <section id="happy" class="screen">
+    <div class="hero">
+
+      <div class="floating-icons">🌟 🌷 🦋 ✨</div>
+
+      <span class="big-emoji">💖</span>
+
+      <h1>You deserve little moments of happiness!</h1>
+
+      <p id="happyMessage" class="description">
+        Keep giving yourself time and kindness.
+      </p>
+
+      <div class="thought-card">
+        Every new moment is an opportunity for a fresh beginning.
+      </div>
+
+      <button class="primary-btn" onclick="restartJourney()">
+        Start Again 🌈
+      </button>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Made with 💜 for brighter moments
+    <br>
+    THE REPAIR ROOM
+  </footer>
+
+</div>
+
+<!-- Connect JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

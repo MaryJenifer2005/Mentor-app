@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #17152f;
+  color: white;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #554078 0, transparent 35%),
+    radial-gradient(circle at 90% 80%, #613c72 0, transparent 35%),
+    linear-gradient(135deg, #17152f, #292143, #38234c);
+  padding-bottom: 30px;
+}
+
+.topbar {
+  padding: 22px;
+  text-align: center;
+  background: rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffd0ec;
+}
+
+.tagline {
+  font-size: 12px;
+  color: #d5c2ee;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.screen {
+  display: none;
+  max-width: 900px;
+  margin: auto;
+  padding: 55px 25px;
+  text-align: center;
+  animation: appear 0.5s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 55px 30px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.floating-icons {
+  font-size: 35px;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.eyebrow {
+  color: #f6a9d7;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #f5b7df;
+}
+
+.description {
+  color: #e1d8ee;
+  line-height: 1.9;
+  max-width: 530px;
+  margin: 0 auto 30px;
+}
+
+.hero-note {
+  color: #e5c7ef;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 35px;
+  padding: 15px 28px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  color: #302044;
+  background: linear-gradient(100deg, #ffaed8, #c5adff);
+  box-shadow: 0 8px 25px rgba(215,160,255,0.2);
+}
+
+.secondary-btn {
+  color: white;
+  background: rgba(255,255,255,0.13);
+  margin-top: 25px;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.activity-card:hover {
+  transform: translateY(-4px);
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: clamp(24px, 5vw, 34px);
+  color: #ffd0ec;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: #d8cde9;
+}
+
+.big-emoji {
+  display: block;
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: 140px;
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid #9e82c1;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #f5a9dc;
+}
+
+textarea::placeholder {
+  color: #c7b7da;
+}
+
+.result {
+  margin: 25px auto;
+  color: #ffd5ed;
+  line-height: 1.8;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.activity-card {
+  min-height: 160px;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 22px;
+  color: white;
+  background: rgba(255,255,255,0.09);
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.activity-card:hover {
+  background: rgba(220,170,255,0.2);
+}
+
+.activity-card span {
+  font-size: 42px;
+}
+
+.activity-card strong {
+  font-size: 15px;
+}
+
+.activity-card small {
+  color: #d9cce9;
+}
+
+.activity-content {
+  background: rgba(255,255,255,0.09);
+  border-radius: 22px;
+  padding: 25px;
+  margin: 25px auto;
+  min-height: 150px;
+  color: #f4e9ff;
+}
+
+.back-btn {
+  display: block;
+  margin-bottom: 30px;
+  border: none;
+  color: #f5b7df;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mood-options {
+  display: grid;
+  gap: 15px;
+  max-width: 450px;
+  margin: 30px auto;
+}
+
+.mood-options button {
+  padding: 19px;
+  border: 1px solid #a58ac6;
+  border-radius: 17px;
+  color: white;
+  background: rgba(255,255,255,0.1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mood-options button:hover {
+  background: #604776;
+}
+
+.thought-card {
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,190,230,0.13);
+  color: #ffe0f1;
+  font-style: italic;
+  margin: 30px auto;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  color: #cbb9dc;
+  font-size: 12px;
+  padding: 25px;
+  line-height: 2;
+}
+
+@media(max-width: 650px) {
+  .screen {
+    padding: 35px 16px;
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .activity-card {
+    min-height: 140px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+}
+/* MEMORY MATCH GAME */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 420px;
+  margin: 25px auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  border: 1px solid #e4c4ff;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #a780d5, #e9a9d6);
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.memory-card:hover {
+  transform: scale(1.04);
+}
+
+.memory-card.flipped {
+  background: #fff0fb;
+  color: #48315c;
+}
+
+.memory-card.matched {
+  background: #a8ebd1;
+  border-color: #a8ebd1;
+  color: #274e44;
+  transform: scale(0.95);
+}
+
+@media(max-width: 450px) {
+  .memory-grid {
+    gap: 8px;
+  }
+
+  .memory-card {
+    font-size: 25px;
+    border-radius: 13px;
+  }
+}
